@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.web.WebView?>
+
+<StackPane stylesheets="@/css/theme.css" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.packetvisualiser.ui.GuideController">
+    <WebView fx:id="guideWebView" />
+</StackPane>

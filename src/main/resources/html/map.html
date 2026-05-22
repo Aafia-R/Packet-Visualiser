@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="leaflet/leaflet.css" />
+    <script src="leaflet/leaflet.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background: #0d1a20; overflow: hidden; }
+        #map { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
+
+        .pulse {
+            width: 12px; height: 12px;
+            background: #56d48f; border-radius: 50%;
+            box-shadow: 0 0 0 rgba(86, 212, 143, 0.4);
+            animation: pulse-animation 2s infinite;
+        }
+        .pulse-red { background: #ef4444; }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(86, 212, 143, 0.7); }
+            70% { transform: scale(3); box-shadow: 0 0 0 20px rgba(86, 212, 143, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(86, 212, 143, 0); }
+        }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+    var map, lineLayer;
+    var homeDot;
+
+    function setMapSize() {
+        var el = document.getElementById('map');
+        el.style.width = window.innerWidth + 'px';
+        el.style.height = window.innerHeight + 'px';
+    }
+
+    function initMap() {
+        setMapSize();
+        map = L.map('map', { zoomControl: false, minZoom: 3 }).setView([20, 0], 3);
+        lineLayer = L.layerGroup().addTo(map);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        setTimeout(function() { map.invalidateSize(); }, 300);
+    }
+
+    function getColor(riskType) {
+        if (riskType === 'malicious') return '#ff4444';
+        if (riskType === 'privacy')  return '#f0d040';
+        return '#44d98a';
+    }
+
+    function getWeight(riskType) {
+        if (riskType === 'malicious') return 3;
+        if (riskType === 'privacy')  return 2.5;
+        return 2;
+    }
+
+    function updateLines(ourLat, ourLon, connections) {
+        if (!map) return;
+        lineLayer.clearLayers();
+
+        // Home dot
+        if (homeDot) map.removeLayer(homeDot);
+        var homeIcon = L.divIcon({
+            className: 'custom-div-icon',
+            html: '<div style="width:16px;height:16px;background:#ffffff;border-radius:50%;border:3px solid #fff;box-shadow:0 0 12px rgba(255,255,255,0.8);"></div>',
+            iconSize: [22, 22], iconAnchor: [11, 11]
+        });
+        homeDot = L.marker([ourLat, ourLon], {icon: homeIcon}).addTo(map);
+        homeDot.bindPopup('<b>Your Location</b>');
+
+        if (!connections || connections.length === 0) return;
+
+        for (var i = 0; i < connections.length; i++) {
+            var c = connections[i];
+            if (c.lat === 0 && c.lon === 0) continue;
+            var color = getColor(c.riskType);
+            var weight = getWeight(c.riskType);
+
+            L.polyline([[ourLat, ourLon], [c.lat, c.lon]], {
+                color: color, weight: weight, opacity: 0.6
+            }).addTo(lineLayer).bindPopup(c.activity + '<br>' + c.ip + '<br>Count: ' + c.count);
+
+            var dotColor = c.riskType === 'malicious' ? '#ff4444' : (c.riskType === 'privacy' ? '#f0d040' : '#44d98a');
+            var destIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: '<div style="width:10px;height:10px;background:' + dotColor + ';border-radius:50%;border:2px solid #fff;"></div>',
+                iconSize: [14, 14], iconAnchor: [7, 7]
+            });
+            L.marker([c.lat, c.lon], {icon: destIcon}).addTo(lineLayer).bindPopup(c.activity + '<br>' + c.ip);
+        }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', initMap);
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" styleClass="livefeed-bg" stylesheets="@/css/theme.css"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.packetvisualiser.ui.LiveFeedController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- TOP BAR: CATEGORY FILTERS -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="All Traffic" onAction="#clearFilters" styleClass="filter-button"/>
+
+        <!-- We use emojis in text for the 'Normal Person' look -->
+        <Button text="🔒 Secure" onAction="#filterSecure" styleClass="filter-button-green"/>
+
+        <Button text="🛑 High Risk" onAction="#filterRisk" styleClass="filter-button-red"/>
+
+        <Button text="🕵️ Privacy" onAction="#filterPrivacy" styleClass="filter-button-blue"/>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <Button fx:id="btnPause" text="Pause" onAction="#handlePause" styleClass="pause-button"/>
+    </HBox>
+
+    <!-- MIDDLE: THE PACKET TABLE -->
+    <TableView fx:id="packetTable" VBox.vgrow="ALWAYS" styleClass="modern-table">
+        <columns>
+            <TableColumn fx:id="colTime" text="Time" prefWidth="130"/>
+            <TableColumn fx:id="colDevice" text="Device" prefWidth="190"/>
+            <TableColumn fx:id="colActivity" text="Activity" prefWidth="320"/>
+            <TableColumn fx:id="colLocation" text="Location" prefWidth="260"/>
+            <TableColumn fx:id="colRisk" text="Security Status" prefWidth="200"/>
+        </columns>
+    </TableView>
+
+    <!-- BOTTOM: THE INSPECTION PANE (SPLIT VIEW) -->
+    <HBox spacing="15" prefHeight="280" maxHeight="350">
+
+        <!-- Layman Story Pane -->
+        <VBox spacing="10" styleClass="glass-card" HBox.hgrow="ALWAYS" prefWidth="400">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Activity Description (Layman Mode)" style="-fx-text-fill: #94a3b8; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+            <TextArea fx:id="txtHumanStory" editable="false" wrapText="true" styleClass="story-text-area" VBox.vgrow="ALWAYS"
+                      text="Click a row above to see the story of this packet..."/>
+        </VBox>
+
+        <!-- Technical Engineer Pane -->
+        <VBox spacing="6" styleClass="glass-card" HBox.hgrow="ALWAYS" prefWidth="400">
+            <Label text="Engineer Mode" style="-fx-text-fill: #94a3b8; -fx-font-weight: bold;"/>
+            <HBox spacing="6" VBox.vgrow="ALWAYS">
+                <TextArea fx:id="txtEngineerInfo" editable="false" wrapText="true" styleClass="story-text-area" HBox.hgrow="ALWAYS" prefWidth="0" />
+                <TextArea fx:id="txtHexDump" editable="false" styleClass="hex-text-area" HBox.hgrow="ALWAYS" prefWidth="0" />
+            </HBox>
+        </VBox>
+
+    </HBox>
+</VBox>

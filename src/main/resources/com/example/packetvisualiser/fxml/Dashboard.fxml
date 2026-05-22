@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" styleClass="dashboard-bg dashboard-page" stylesheets="@/css/theme.css"
+            xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.packetvisualiser.ui.DashboardController">
+    <content>
+        <VBox spacing="10.0" style="-fx-padding: 12;" styleClass="dashboard-wrap">
+            <children>
+                <VBox styleClass="dashboard-top-wrap">
+                    <children>
+                        <HBox spacing="10.0">
+                            <children>
+                                <VBox styleClass="dashboard-card metric-card" HBox.hgrow="ALWAYS" prefHeight="108" minHeight="108">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                            <children>
+                                                <Label text="*" styleClass="metric-icon"/>
+                                                <Label text="PACKETS / 5 SEC" styleClass="metric-title"/>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="lblTotalPackets" text="0" styleClass="metric-value"/>
+                                    </children>
+                                </VBox>
+                                <VBox styleClass="dashboard-card metric-card" HBox.hgrow="ALWAYS" prefHeight="108" minHeight="108">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                            <children>
+                                                <Label text="~" styleClass="metric-icon"/>
+                                                <Label text="BANDWIDTH UTILIZATION" styleClass="metric-title"/>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="lblBandwidth" text="0%" styleClass="metric-value"/>
+                                        <ProgressBar fx:id="bandwidthBar" progress="0.0" maxWidth="Infinity" styleClass="green-progress"/>
+                                    </children>
+                                </VBox>
+                                <VBox styleClass="dashboard-card metric-card" HBox.hgrow="ALWAYS" prefHeight="108" minHeight="108">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                            <children>
+                                                <Label text="o" styleClass="metric-icon"/>
+                                                <Label text="UNIQUE IPS" styleClass="metric-title"/>
+                                            </children>
+                                        </HBox>
+                                        <Label fx:id="lblUniqueIps" text="0" styleClass="metric-value"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" prefHeight="320">
+                            <Label text="TOP COUNTRIES" styleClass="header-label"/>
+                            <BarChart fx:id="chartCountries" legendVisible="false" verticalGridLinesVisible="false" categoryGap="24.0" barGap="6.0" VBox.vgrow="ALWAYS">
+                                <xAxis><CategoryAxis fx:id="countryAxis" side="BOTTOM" tickLabelFill="WHITE"/></xAxis>
+                                <yAxis><NumberAxis side="LEFT" tickLabelFill="WHITE"/></yAxis>
+                            </BarChart>
+                        </VBox>
+
+                        <VBox alignment="CENTER" styleClass="dashboard-card" HBox.hgrow="ALWAYS" prefHeight="320">
+                            <Label text="Network Health Score" styleClass="metric-title"/>
+                            <StackPane prefWidth="300" prefHeight="260">
+                                <Circle fx:id="healthRing" radius="102" styleClass="health-ring" />
+                                <VBox alignment="CENTER" spacing="6">
+                                    <Label fx:id="lblHealthScore" text="85%" styleClass="health-value"/>
+                                    <Label fx:id="lblHealthStatus" text="SAFE" styleClass="health-status"/>
+                                </VBox>
+                            </StackPane>
+                        </VBox>
+
+                        <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" prefHeight="320">
+                            <Label text="WEB VS SYSTEM DATA" styleClass="header-label"/>
+                            <PieChart fx:id="chartProtocols" labelsVisible="false" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" prefHeight="200">
+                            <Label text="LIVE SECURITY LOG" styleClass="header-label"/>
+                            <TextArea fx:id="txtSecurityLog" editable="false" wrapText="false" VBox.vgrow="ALWAYS" styleClass="hex-text-area"/>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <VBox styleClass="dashboard-card" HBox.hgrow="ALWAYS" prefHeight="200">
+                            <Label text="TOP TALKERS" styleClass="header-label"/>
+                            <TextArea fx:id="txtTopTalkers" editable="false" wrapText="false" VBox.vgrow="ALWAYS" styleClass="hex-text-area"/>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

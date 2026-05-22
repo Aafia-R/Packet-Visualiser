@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Separator?>
+
+<StackPane styleClass="gateway-bg" stylesheets="@/css/theme.css"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.example.packetvisualiser.ui.GatewayController">
+    <padding>
+        <Insets top="24.0" right="24.0" bottom="24.0" left="24.0" />
+    </padding>
+
+    <children>
+        <VBox styleClass="gateway-auth-card" spacing="0.0">
+            <children>
+                <VBox alignment="CENTER" styleClass="gateway-title-wrap">
+                    <children>
+                        <Label text="SELECT INTERFACE" styleClass="gateway-card-title" />
+                    </children>
+                </VBox>
+
+                <Separator styleClass="gateway-card-separator" />
+
+                <VBox spacing="10.0" styleClass="gateway-content-wrap">
+                    <children>
+                        <Label text="To analyse packets, select one NIC from the list below. Mostly the first one in list is preffered as it shows the one associated with device itself."
+                               styleClass="gateway-card-description" wrapText="true" />
+                        <Separator styleClass="gateway-card-separator" />
+
+                        <HBox alignment="CENTER">
+                            <children>
+                                <ComboBox fx:id="interfaceSelector" promptText="Select capture interface..."
+                                          styleClass="gateway-interface-picker" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER" styleClass="gateway-action-wrap">
+                    <children>
+                        <Button onAction="#handleStart" text="START MONITORING"
+                                styleClass="gateway-start-button" />
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER" styleClass="gateway-action-wrap">
+                    <children>
+                        <Label   fx:id="statusLabel" text="System ready?"
+                               styleClass="gateway-status" wrapText="true" />
+                    </children>
+                </HBox>
+
+
+
+
+            </children>
+        </VBox>
+    </children>
+</StackPane>

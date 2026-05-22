@@ -1,4 +1,4 @@
-# NetGuard Pro — Packet Visualiser
+# Packet Visualiser
 
 Real-time network packet capture, visualization, and security analysis tool.
 
